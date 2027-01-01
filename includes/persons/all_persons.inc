@@ -1,5 +1,14 @@
-<cfparam name="group_id" default="1">
-<cfparam name="column_count" default="4">
+<cfscript>
+  if (isdefined("url.group_id"))
+    group_id = url.group_id;
+  else
+    group_id = "1";
+
+  if (isdefined("url.column_count"))
+    column_count = url.column_count;
+  else
+    column_count = "4";
+</csfcsript>
 
 <cfset column_counter = "">
 

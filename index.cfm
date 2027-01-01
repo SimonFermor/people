@@ -1,6 +1,13 @@
 <cfscript>
-  cfparam(name="scope", default="menu");
-  cfparam(name="view", default="menu");
+  if (isdefined("url.scope"))
+    scope = url.scope;
+  else
+    scope = "menu";
+
+  if (isdefined("url.view"))
+    view = url.view;
+  else
+    view = "menu";
 
   include "includes/layout/html_start.inc";
   include "includes/layout/head.inc";
@@ -9,7 +16,7 @@
   menu = {
     "addresses": { 
       "default": "all_addresses", 
-      "views": "all_addresses,one_address", 
+      "views": "all_addresses,circulation_address_labels,one_address", 
       "folder": "addresses"},
     "organizations": {
       "default": "all_organizations",
@@ -17,7 +24,7 @@
       "folder": "organizations"},
     "persons": {
       "default": "all_persons",
-      "views": "all_persons,one_person,birthdays,contact_sheet,phone_list",
+      "views": "all_persons,contact_sheet,one_person,birthdays,phone_list",
       "folder": "persons"},
     "quotes": {
       "default": "all_quotes",
@@ -28,8 +35,9 @@
 if (scope != "menu") {
   selected_menu = menu["#scope#"];
 }
-
 </cfscript>
+
+<!--- <cfdump var="#selected_menu#">--->
 
 <main>
   <div class="container">
@@ -43,6 +51,7 @@ if (scope != "menu") {
         <li><a href="/people/index.cfm?scope=persons&view=contact_sheet">Contact Sheet</a></li>
       </ul>
     <cfelse>
+      <!--- Show a detailed view --->
       <cfif listFindNoCase(selected_menu["views"], view)>
         <cfinclude template="includes/#selected_menu["folder"]#/#view#.inc">
       </cfif>      
