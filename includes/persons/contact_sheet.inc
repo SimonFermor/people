@@ -1,5 +1,5 @@
 <cfparam name="group_id" default="40">
-<cfparam name="column_count" default="4">
+<cfparam name="column_count" default="3">
 
 <cfset column_counter = "">
 
@@ -18,6 +18,7 @@
   inner join people.people as p
   on p.id = g.people_id
   where g.group_id = '#group_id#'
+  and g.id >  596
   order by ifnull(p.known_name, p.first_name), last_name
 </cfquery>
 
